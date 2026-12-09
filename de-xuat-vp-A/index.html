@@ -203,10 +203,15 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:16px;padding
   .lsearch{flex:1 1 100%;min-width:0}
   .lsearch input{font-size:16px;min-height:40px}
 }
-@media print{.hero-act,.zctl,.mapbar,.mnav{display:none!important}.sec{box-shadow:none;break-inside:avoid}body{background:#fff;padding-bottom:0}}
+.snav{position:sticky;top:0;z-index:900;background:rgba(15,27,51,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--gold);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
+.snav a{color:#fff;text-decoration:none;font:600 12.5px var(--body);display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)}
+.snav a:hover{background:rgba(255,255,255,.24)}
+.snav span{font-size:12px;color:#f3cf7a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media print{.snav,.hero-act,.zctl,.mapbar,.mnav{display:none!important}.sec{box-shadow:none;break-inside:avoid}body{background:#fff;padding-bottom:0}}
 </style>
 </head>
 <body>
+<nav class="snav"><a data-sc="M" href="../">← Quay lại Bản đồ Thủ Thiêm</a><span>Đề xuất Quỹ đất Văn phòng ≥ 20 tầng</span></nav>
 <header class="hero">
   <div class="hero-in">
     <div>

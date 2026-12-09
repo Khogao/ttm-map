@@ -36,8 +36,16 @@ h1{font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.1;margin
 .qfstat{margin-left:auto;flex:none;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .qfclr{border:0;background:none;color:var(--auc);font:600 12px var(--body);cursor:pointer;padding:2px 4px}
 
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
-.mapbox{position:relative;min-height:0;background:var(--via);overflow:hidden;display:flex;flex-direction:column}
+.stage{display:grid;grid-template-columns:var(--sbw,390px) 7px minmax(0,1fr);min-height:0}
+.stage.coll{grid-template-columns:0 0 minmax(0,1fr)}
+.stage.coll .panel,.stage.coll .resizer{overflow:hidden;border:0;width:0;min-width:0;pointer-events:none}
+.resizer{width:7px;cursor:col-resize;background:transparent;position:relative;z-index:35;transition:background .15s}
+.resizer:hover,.resizer.drag{background:rgba(181,134,42,.45)}
+.coll-btn{position:absolute;left:12px;top:12px;z-index:36;height:34px;padding:0 11px;border:1.5px solid var(--gold);border-radius:9px;background:#0f1b33;color:#fff;font:600 12px var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(15,27,51,.25);display:inline-flex;align-items:center;gap:5px}
+.coll-btn:hover{filter:brightness(1.12)}
+.mapbox{position:relative;min-height:0;background:var(--via);overflow:hidden;display:flex;flex-direction:column;order:3}
+.resizer{order:2}
+.panel{order:1}
 .mapcanvas{position:relative;flex:1;min-height:0}
 #mp{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:var(--via)}
 #mp.drag{cursor:grabbing}
@@ -130,7 +138,7 @@ text{font-family:"Be Vietnam Pro",sans-serif}
 .lb{pointer-events:none;font-size:var(--lb,11px);font-weight:700;fill:var(--fg);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round}
 .lb .l2{font-size:.6em;font-weight:500;fill:#33405c}.far .lb .l2,.far .lb.sm{display:none}
 
-.ctl{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:22}
+.ctl{position:absolute;left:12px;top:54px;display:flex;flex-direction:column;gap:6px;z-index:22}
 .ctl button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--fg);font:600 18px var(--body);cursor:pointer;box-shadow:0 4px 12px -8px rgba(20,33,61,.5)}
 .bmwrap{position:absolute;right:12px;top:12px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .bm{display:flex;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px;box-shadow:0 4px 14px -8px rgba(20,33,61,.55);backdrop-filter:blur(6px)}
@@ -171,7 +179,7 @@ text{font-family:"Be Vietnam Pro",sans-serif}
 #info.flash{animation:flash .55s ease-out;border-radius:8px}
 button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--ifc);outline-offset:2px}
 
-.panel{display:grid;grid-template-rows:auto minmax(0,1fr);border-left:1px solid var(--line);background:var(--card);min-height:0}
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--line);background:var(--card);min-height:0}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;min-height:42px;font:600 12px var(--body);padding:9px 4px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
@@ -252,11 +260,13 @@ tr[data-k]{cursor:pointer}tr[data-k]:hover td{background:color-mix(in srgb,var(-
 .card-box ul{margin:0;padding-left:18px}.card-box li{margin-bottom:4px}
 
 @media (hover:none){.hint{display:none!important}}
-@media (min-width:768px) and (max-width:1080px){.stage{grid-template-columns:minmax(0,1fr) 330px}.find input{width:190px}.stats{display:none}}
+@media (min-width:768px) and (max-width:1080px){.stage{grid-template-columns:var(--sbw,320px) 7px minmax(0,1fr)}.find input{width:190px}.stats{display:none}}
 @media (max-width:767px){
   html,body{height:auto}.app{height:auto;display:block}
   .stage{grid-template-columns:minmax(0,1fr)}
-  .mapbox{height:auto}
+  .resizer,.coll-btn{display:none!important}
+  .mapbox{height:auto;order:1}
+  .panel{order:2}
   .mapcanvas{height:60dvh;min-height:330px}
   .top{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
   .find{margin-left:0;flex:1 1 100%}.find input{width:100%;font-size:16px}.flt input,.flt select,.flt-num input{font-size:16px}.stats{display:none}
@@ -283,8 +293,10 @@ tr[data-k]{cursor:pointer}tr[data-k]:hover td{background:color-mix(in srgb,var(-
   <div class="stats" id="stats"></div>
 </header>
 <div class="qfbar" id="qfbar" role="toolbar" aria-label="Bộ lọc nhanh"></div>
-<main class="stage">
+<main class="stage" id="stage">
+  <div class="resizer" id="resizer" title="Kéo trái/phải để thay đổi độ rộng bảng"></div>
   <div class="mapbox">
+    <button type="button" class="coll-btn" id="coll-btn" title="Ẩn / Hiện bảng (Ctrl+B)">◀ Ẩn bảng</button>
     <div class="bmwrap">
       <div class="bm" id="bm" role="group" aria-label="Chế độ bản đồ">
         <button type="button" data-bm="pk1" aria-pressed="true">1/2000</button>
@@ -767,5 +779,24 @@ setBasemap('pk1');
 setVB();
 drawList();
 {const first=LOTS.find(l=>l.id==='1-8')||LOTS.find(l=>l.id==='1-12')||named[0];if(first)show(first.k,false);}
+
+// Pro Studio Resizable Sidebar (260-560px, window pointermove/pointerup, zero setPointerCapture) & Ctrl+B toggle
+(()=>{
+  const stg=$('#stage'),rz=$('#resizer'),cbtn=$('#coll-btn');
+  function togglePanel(){
+    const c=stg.classList.toggle('coll');
+    cbtn.textContent=c?'☰ Hiện bảng điều khiển':'◀ Ẩn bảng';
+  }
+  cbtn?.addEventListener('click',togglePanel);
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();togglePanel();}});
+  let dr=false;
+  rz?.addEventListener('pointerdown',e=>{dr=true;rz.classList.add('drag');e.preventDefault();});
+  window.addEventListener('pointermove',e=>{
+    if(!dr)return;
+    const w=Math.max(260,Math.min(560,e.clientX));
+    document.documentElement.style.setProperty('--sbw',w+'px');
+  });
+  window.addEventListener('pointerup',()=>{if(!dr)return;dr=false;rz?.classList.remove('drag');});
+})();
 </script>
 </body></html>
