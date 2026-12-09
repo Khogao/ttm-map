@@ -394,9 +394,8 @@ function inspectPoint(lat, lng, extraLotHtml=''){
   if(ns) h += `<div class="near">🚇 Ga gần nhất: <b>${ns.s.n} (${ns.s.id})</b> · cách <b>${ns.d>=1000 ? fN(ns.d/1000,2)+' km' : fN(ns.d,0)+' m'}</b></div>`;
   if(!D.pub && r100 && r100.cadInfo) h += `<div style="color:var(--mut);font-size:11px;margin-top:5px">Layer: ${r100.cadInfo}</div>`;
   h += `<div style="color:var(--mut);font-size:11px">WGS84: ${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`;
-  const pinLbl = (w ? w.t : '') + (c100 ? ' · ' + c100[1] : '');
-  const pinArg = pinLbl.replace(/\/g,'\\').replace(/'/g,"\'").replace(/"/g,'&quot;');
-  h += `<div class="ic-acts"><a class="pri" href="${gmaps}" target="_blank">↗ Google Maps</a><button type="button" onclick="savePin(${lat.toFixed(6)},${lng.toFixed(6)},'${pinArg}')">★ Ghim lưu</button><button type="button" onclick="navigator.clipboard.writeText('${lat.toFixed(6)}, ${lng.toFixed(6)}')">📋 Tọa độ</button></div>`;
+  window._lastPinLbl = (w ? w.t : '') + (c100 ? ' · ' + c100[1] : '');
+  h += `<div class="ic-acts"><a class="pri" href="${gmaps}" target="_blank">↗ Google Maps</a><button type="button" onclick="savePin(${lat.toFixed(6)},${lng.toFixed(6)},window._lastPinLbl)">★ Ghim lưu</button><button type="button" onclick="navigator.clipboard.writeText('${lat.toFixed(6)}, ${lng.toFixed(6)}')">📋 Tọa độ</button></div>`;
   showCard(c100 ? `${c100[0]} · Tra cứu 2 thời kỳ` : 'Tra cứu vị trí', c100 ? c100[3] : '#0f172a', h, lat, lng);
 }
 

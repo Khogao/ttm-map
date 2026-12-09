@@ -368,8 +368,7 @@ function openCoordModal(){ document.getElementById('cmod').classList.add('open')
 function closeCoordModal(){ document.getElementById('cmod').classList.remove('open'); }
 function clearParcel(){ parcelLayer.clearLayers(); closeCoordModal(); }
 function plotCoords(){
-  const lines = document.getElementById('cinput').value.trim().split(/?
-/);
+  const lines = document.getElementById('cinput').value.trim().split(String.fromCharCode(10));
   const pts = [];
   lines.forEach(l => {
     const m = l.trim().match(/(-?\d+(?:[.,]\d+)?)[\s,;]+(-?\d+(?:[.,]\d+)?)/);
