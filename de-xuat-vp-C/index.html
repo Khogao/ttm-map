@@ -218,6 +218,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:16px;padding
       <a class="btn" data-sc="A" href="#">Kịch bản A</a>
       <a class="btn" data-sc="B" href="#">Kịch bản B</a>
       <a class="btn" data-sc="C" href="#">Kịch bản C (M&A)</a>
+      <a class="btn" data-sc="D" href="#">Kịch bản D (Ngoài lõi)</a>
       <a class="btn" data-sc="M" href="#">Bản đồ 234 lô</a>
       <button type="button" class="btn gold" onclick="window.print()">In / PDF</button>
     </div>
@@ -507,10 +508,10 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
 // Smart Scenario Switcher (works on both Local Host & GitHub Pages)
 (function(){
   const p=location.pathname,isFile=p.endsWith('.html');
-  const cur=p.includes('kich_ban_A')||p.includes('de-xuat-vp-A')?'A':(p.includes('kich_ban_B')||p.includes('de-xuat-vp-B')?'B':'C');
+  const cur=p.includes('kich_ban_A')||p.includes('de-xuat-vp-A')?'A':(p.includes('kich_ban_B')||p.includes('de-xuat-vp-B')?'B':(p.includes('kich_ban_C')||p.includes('de-xuat-vp-C')?'C':'D'));
   const map=isFile
-    ?{A:'./de_xuat_vp_20_tang_kich_ban_A_ban_khach.html',B:'./de_xuat_vp_20_tang_kich_ban_B_ban_khach.html',C:'./de_xuat_vp_20_tang_kich_ban_C_ban_khach.html',M:'./ban_do_ban_dao_ban_khach_AGY.html'}
-    :{A:'../de-xuat-vp-A/',B:'../de-xuat-vp-B/',C:'../de-xuat-vp-C/',M:'../'};
+    ?{A:'./de_xuat_vp_20_tang_kich_ban_A_ban_khach.html',B:'./de_xuat_vp_20_tang_kich_ban_B_ban_khach.html',C:'./de_xuat_vp_20_tang_kich_ban_C_ban_khach.html',D:'./de_xuat_vp_20_tang_kich_ban_D_ban_khach.html',M:'./ban_do_ban_dao_ban_khach_AGY.html'}
+    :{A:'../de-xuat-vp-A/',B:'../de-xuat-vp-B/',C:'../de-xuat-vp-C/',D:'../de-xuat-vp-D/',M:'../'};
   document.querySelectorAll('#sc-nav a[data-sc]').forEach(a=>{
     const k=a.dataset.sc;a.href=map[k];
     if(k===cur)a.classList.add('cur');
