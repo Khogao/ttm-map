@@ -16,8 +16,9 @@
 .resizer{width:7px;cursor:col-resize;background:transparent;position:relative;z-index:1010;flex:none;margin-left:-3px;margin-right:-4px;transition:background .15s}
 .resizer:hover,.resizer.drag{background:rgba(181,134,42,.45)}
 .app.coll .resizer{display:none}
-.coll-btn{position:fixed;left:var(--sbw);top:12px;z-index:1012;width:28px;height:38px;border:1px solid var(--line);border-left:0;border-radius:0 9px 9px 0;background:#fff;color:var(--ink);font:700 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:3px 3px 10px rgba(15,23,42,.14)}
-.app.coll .coll-btn{left:0!important}
+.coll-btn{position:fixed;left:calc(var(--sbw) + 10px);top:12px;z-index:1012;height:36px;padding:0 12px;border:1.5px solid var(--gold);border-radius:10px;background:#0f1b33;color:#fff;font:600 12px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,27,51,.28);display:inline-flex;align-items:center;gap:6px;transition:left .18s ease}
+.coll-btn:hover{filter:brightness(1.12)}
+.app.coll .coll-btn{left:12px!important}
 #map{flex:1;height:100%;background:#eef2f6;position:relative}
 .lot{pointer-events:all!important}
 .shd{padding:11px 13px;background:linear-gradient(135deg,#0f1b33,#1b2f54);color:#fff;border-bottom:2px solid var(--gold)}
@@ -149,7 +150,7 @@
     </div>
   </aside>
   <div class="resizer" id="resizer" title="Kéo trái/phải để thay đổi độ rộng thanh công cụ"></div>
-  <button type="button" class="coll-btn" id="coll-btn" title="Thu gọn / Mở thanh công cụ" onclick="toggleSide()">◀</button>
+  <button type="button" class="coll-btn" id="coll-btn" title="Tắt / Bật thanh công cụ (Ctrl+B)" onclick="toggleSide()">◀ Ẩn bảng</button>
   <div id="map"></div>
 </div>
 
@@ -206,9 +207,12 @@ document.getElementById('chk-nen')?.addEventListener('change', e => {
 function toggleSide(){
   const app = document.getElementById('app'), btn = document.getElementById('coll-btn');
   const c = app.classList.toggle('coll');
-  btn.textContent = c ? '▶' : '◀';
+  btn.textContent = c ? '☰ Hiện bảng điều khiển' : '◀ Ẩn bảng';
   setTimeout(() => map.invalidateSize(), 220);
 }
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b'){ e.preventDefault(); toggleSide(); }
+});
 function resetSideWidth(){
   document.documentElement.style.setProperty('--sbw', '350px');
   setTimeout(() => map.invalidateSize(), 200);
