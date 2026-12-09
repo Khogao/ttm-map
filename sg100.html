@@ -406,7 +406,7 @@ map.on('zoomend', () => {
 const lgWards = L.layerGroup().addTo(map);
 D.wards.forEach(w => {
   w.g.forEach(p => {
-    L.polygon(p.map(r => r.map(c => [c[1], c[0]])), {interactive: false, color: '#1e293b', weight: 1.0, dashArray: '4 3', fill: false}).addTo(lgWards);
+    L.polygon(p.map(r => r.map(c => [c[1], c[0]])), {interactive: false, color: '#dc2626', weight: 1.4, dashArray: '6 4', fill: false, opacity: 0.9}).addTo(lgWards);
   });
 });
 
@@ -533,7 +533,7 @@ D.groups.forEach(([gid, gname, gcol]) => {
   document.getElementById('sdd-groups').appendChild(lab);
 });
 addToggle('infra-layers', '5 Cực động lực & 5 Trung tâm vệ tinh (26/11/2026)', 'background:#b91c1c', lgPoles, true, true);
-addToggle('infra-layers', 'Ranh 168 Phường / Xã / Đặc khu', 'background:none;border:1.5px dashed #1e293b', lgWards, true, true);
+addToggle('infra-layers', 'Ranh 168 Phường / Xã / Đặc khu', 'background:none;border:1.5px dashed #dc2626', lgWards, true, true);
 addToggle('infra-layers', 'Giao thông đường bộ & Cầu QHTT 100 năm', 'background:#006e1e', lgRoads, false, false);
 addToggle('infra-layers', 'Mạng lưới Metro TP.HCM (29 tuyến)', 'background:#e11d48', lgMetro, true, false);
 addToggle('infra-layers', '353 Nhà ga & 16 Depot Metro', 'background:#1e293b', lgSta, false, true);
