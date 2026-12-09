@@ -429,12 +429,25 @@ function delPin(i){
 }
 renderPins();
 
+function setLayerState(grp, chkEl, on){
+  if(on){ if(!map.hasLayer(grp)) grp.addTo(map); }
+  else  { if(map.hasLayer(grp)) map.removeLayer(grp); }
+  if(chkEl) chkEl.checked = !!on;
+}
 function setPlan(p){
   curPlan = p;
   if(map.hasLayer(plan100Root)) map.removeLayer(plan100Root);
   if(map.hasLayer(plan40Root)) map.removeLayer(plan40Root);
-  if(p === '100') plan100Root.addTo(map);
-  else if(p === '2040') plan40Root.addTo(map);
+  if(p === '100'){
+    plan100Root.addTo(map);
+    setLayerState(lgRoads, chkMap.roads, true);
+    setLayerState(lgMetro, chkMap.metro, false);
+    setLayerState(lgSta,   chkMap.sta,   false);
+  } else if(p === '2040'){
+    plan40Root.addTo(map);
+    setLayerState(lgRoads, chkMap.roads, false);
+    setLayerState(lgMetro, chkMap.metro, true);
+  }
   document.querySelectorAll('#plan-seg button').forEach(b => b.classList.toggle('act', b.dataset.pl === p));
   keepTop();
 }
@@ -451,8 +464,8 @@ map.on('zoomend', () => { const h = map.getZoom() >= 14; if(h !== _hi){ _hi = h;
 const lgWards = L.layerGroup().addTo(map);
 D.wards.forEach(w => w.g.forEach(p => L.polygon(p.map(r => r.map(c => [c[1], c[0]])), {interactive: false, color: '#ffffff', weight: 1.3, dashArray: '5 4', fill: false, opacity: 0.85}).addTo(lgWards)));
 
-// 3. CAD Roads (OFF by default so basemap roads & 29 Metro lines stay crystal clean)
-const lgRoads = L.layerGroup();
+// 3. CAD Roads (QĐ 7308 · 100 năm — ON by default for 100-year era, auto-switches with setPlan)
+const lgRoads = L.layerGroup().addTo(map);
 D.roads.forEach(r => {
   const ma = r[0], ten = r[1], col = r[2], km = r[3];
   const cln = D.pub ? '' : r[4];
@@ -464,8 +477,8 @@ D.roads.forEach(r => {
   }).addTo(lgRoads));
 });
 
-// 4. Metro + Stations + TOD
-const lgMetro = L.layerGroup().addTo(map);
+// 4. Metro + Stations + TOD (QĐ 1125 · 2040–2060 — auto-switches ON when choosing 2040–60)
+const lgMetro = L.layerGroup();
 D.mlines.forEach(m => m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {color: m.c||'#2563eb', weight: 3, opacity: 0.92}).on('click', e => {
   if(measureMode) return; L.DomEvent.stopPropagation(e);
   showCard(m.id, m.c||'#2563eb', `<h4>${m.n}</h4>Chiều dài tuyến: <b>~${m.km} km</b>`, e.latlng.lat, e.latlng.lng);
@@ -527,10 +540,13 @@ LOTS.forEach(l => {
 
 // Drawer layer toggles
 function keepTop(){ [lgWards, lgRoads, lgMetro, lgTod, lgCore].forEach(g => { if(map.hasLayer(g)) g.eachLayer(l => l.bringToFront && l.bringToFront()); }); }
-function addChk(cid, lbl, sw, grp, on=true, box=false){
+const chkMap = {};
+function addChk(cid, lbl, sw, grp, on=true, box=false, key=''){
   const el = document.createElement('label'); el.className = 'chk';
   el.innerHTML = `<input type="checkbox" ${on?'checked':''}><i class="sw ${box?'box':''}" style="${sw}"></i><span>${lbl}</span>`;
-  el.querySelector('input').onchange = e => { if(e.target.checked){ grp.addTo(map); keepTop(); } else map.removeLayer(grp); };
+  const inp = el.querySelector('input');
+  inp.onchange = e => { if(e.target.checked){ grp.addTo(map); keepTop(); } else map.removeLayer(grp); };
+  if(key) chkMap[key] = inp;
   document.getElementById(cid).appendChild(el);
 }
 D.groups.forEach(([gid, gn, gc]) => {
@@ -542,12 +558,12 @@ D.groups.forEach(([gid, gn, gc]) => {
   };
   document.getElementById('g-sdd').appendChild(el);
 });
-addChk('g-inf', 'Ranh 168 Phường / Xã / Đặc khu', 'background:none;border:1.5px dashed #334155', lgWards, true, true);
-addChk('g-inf', 'Giao thông đường bộ & Cầu (CAD QH32)', 'background:#006e1e', lgRoads, false, false);
-addChk('g-inf', 'Mạng lưới Metro TP.HCM (29 tuyến)', 'background:#e11d48', lgMetro, true, false);
-addChk('g-inf', '353 Nhà ga & 16 Depot Metro', 'background:#0f172a', lgSta, false, true);
-addChk('g-inf', 'Vùng TOD & Quỹ đất dự trữ TOD', 'background:#f59e0b', lgTod, true, true);
-addChk('g-inf', 'Thủ Thiêm 234 lô · IFC · KCX · TT4', 'background:#d6335c', lgCore, true, true);
+addChk('g-inf', 'Ranh 168 Phường / Xã / Đặc khu', 'background:none;border:1.5px dashed #334155', lgWards, true, true, 'wards');
+addChk('g-inf', 'Giao thông đường bộ & Cầu (QĐ 7308 · 100 năm)', 'background:#006e1e', lgRoads, true, false, 'roads');
+addChk('g-inf', 'Mạng lưới Metro 29 tuyến (QĐ 1125 · 2040–60)', 'background:#e11d48', lgMetro, false, false, 'metro');
+addChk('g-inf', '353 Nhà ga & 16 Depot Metro (QĐ 1125)', 'background:#0f172a', lgSta, false, true, 'sta');
+addChk('g-inf', 'Vùng TOD & Quỹ đất dự trữ TOD', 'background:#f59e0b', lgTod, true, true, 'tod');
+addChk('g-inf', 'Thủ Thiêm 234 lô · IFC · KCX · TT4', 'background:#d6335c', lgCore, true, true, 'core');
 
 // Measure distance & area tool
 let measureMode = null, mPts = [], mLayer = L.layerGroup().addTo(map);
