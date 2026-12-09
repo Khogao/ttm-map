@@ -464,15 +464,16 @@ map.on('zoomend', () => { const h = map.getZoom() >= 14; if(h !== _hi){ _hi = h;
 
 // 2. 168 Wards (non-interactive)
 const lgWards = L.layerGroup().addTo(map);
-D.wards.forEach(w => w.g.forEach(p => L.polygon(p.map(r => r.map(c => [c[1], c[0]])), {interactive: false, color: '#dc2626', weight: 1.4, dashArray: '6 4', fill: false, opacity: 0.9}).addTo(lgWards)));
+D.wards.forEach(w => w.g.forEach(p => L.polygon(p.map(r => r.map(c => [c[1], c[0]])), {interactive: false, color: '#ef4444', weight: 1.5, dashArray: '12 7', fill: false, opacity: 0.92}).addTo(lgWards)));
 
 // 3. CAD Roads (QĐ 7308 · 100 năm — ON by default for 100-year era, auto-switches with setPlan)
 const lgRoads = L.layerGroup().addTo(map);
 D.roads.forEach(r => {
-  const ma = r[0], ten = r[1], col = r[2], km = r[3];
+  const ma = r[0], ten = r[1], col = ma==='CT'?'#991b1b':r[2], km = r[3];
+  if(ma === 'CAU') return; // skip parallel CAD bridge tick symbols
   const cln = D.pub ? '' : r[4];
   const lines = D.pub ? r[4] : r[5];
-  const w = ma==='CT'?2.6:(ma==='QL'?2.0:1.3);
+  const w = ma==='CT'?2.8:(ma==='QL'?2.1:1.3);
   lines.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {color: col, weight: w, opacity: 0.9}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard('Giao thông đường bộ', col, `<h4>${ten}</h4>Chiều dài đoạn: <b>~${km} km</b>${cln?'<br><small style="color:var(--mut)">Layer: '+cln+'</small>':''}`, e.latlng.lat, e.latlng.lng);
