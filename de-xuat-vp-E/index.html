@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Đề xuất Quỹ đất Trụ sở Văn phòng Hạng A ≥ 20 tầng — Kịch bản E (Khu 2, Khu 3 & M&A Lô 1-18)</title>
+<title>Đề xuất Quỹ đất Trụ sở Văn phòng Hạng A ≥ 20 tầng — Thủ Thiêm (Khu 2, Khu 3 & M&A Lô 1-18)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -215,16 +215,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:16px;padding
 <header class="hero">
   <div class="hero-in">
     <div>
-      <div class="eyebrow">Báo cáo Tư vấn Đầu tư Quỹ đất · Kịch bản E (Khu 2 · Khu 3 & M&A 1-18) · Thủ Thiêm</div>
+      <div class="eyebrow">Báo cáo Tư vấn Đầu tư Quỹ đất · Khu đô thị mới Thủ Thiêm</div>
       <h1>Đề xuất Quỹ đất Xây dựng Tòa nhà Trụ sở Văn phòng Hạng A (≥ 20 tầng): Khu 2, Khu 3 & Phương án M&A Lô 1-18</h1>
       <p class="sub">Cập nhật khi Lô 1-7 và 1-11 chuyển sang Đất công viên cây xanh: sàng lọc toàn diện 21 ô cao tầng (≥ 20 tầng) tại Khu 2 và Khu 3 có quy mô gọn tương đương mốc 1-7, kết hợp phương án M&A chiến lược Lô 1-18 nhằm bảo đảm vị thế và đẳng cấp thương hiệu cho Quý Đối tác.</p>
     </div>
     <div class="hero-act" id="sc-nav">
-      <a class="btn" data-sc="A" href="#">Kịch bản A</a>
-      <a class="btn" data-sc="B" href="#">Kịch bản B</a>
-      <a class="btn" data-sc="C" href="#">Kịch bản C (M&A)</a>
-      <a class="btn" data-sc="D" href="#">Kịch bản D (Ngoài lõi)</a>
-      <a class="btn" data-sc="E" href="#">Kịch bản E (K2·K3 &amp; 1-18)</a>
+      
       <a class="btn" data-sc="M" href="#">Bản đồ 234 lô</a>
       <button type="button" class="btn gold" onclick="window.print()">In / PDF</button>
     </div>
@@ -507,15 +503,9 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
 
 // Smart Scenario Switcher (works on both Local Host & GitHub Pages)
 (function(){
-  const p=location.pathname,isFile=p.endsWith('.html');
-  const cur=p.includes('kich_ban_A')||p.includes('de-xuat-vp-A')?'A':(p.includes('kich_ban_B')||p.includes('de-xuat-vp-B')?'B':(p.includes('kich_ban_C')||p.includes('de-xuat-vp-C')?'C':(p.includes('kich_ban_D')||p.includes('de-xuat-vp-D')?'D':'E')));
-  const map=isFile
-    ?{A:'./de_xuat_vp_20_tang_kich_ban_A_ban_khach.html',B:'./de_xuat_vp_20_tang_kich_ban_B_ban_khach.html',C:'./de_xuat_vp_20_tang_kich_ban_C_ban_khach.html',D:'./de_xuat_vp_20_tang_kich_ban_D_ban_khach.html',E:'./de_xuat_vp_20_tang_kich_ban_E_ban_khach.html',M:'./ban_do_ban_dao_ban_khach_AGY.html'}
-    :{A:'../de-xuat-vp-A/',B:'../de-xuat-vp-B/',C:'../de-xuat-vp-C/',D:'../de-xuat-vp-D/',E:'../de-xuat-vp-E/',M:'../'};
-  document.querySelectorAll('#sc-nav a[data-sc]').forEach(a=>{
-    const k=a.dataset.sc;a.href=map[k];
-    if(k===cur)a.classList.add('cur');
-  });
+  const isFile=location.pathname.endsWith('.html');
+  const mHref=isFile?'./ban_do_ban_dao_ban_khach_AGY.html':'../';
+  document.querySelectorAll('a[data-sc="M"]').forEach(a=>{a.href=mHref;});
 })();
 
 // Pan, 2-finger pinch-zoom (iPhone/iPad) & click on SVG (NEVER call setPointerCapture on pointerdown — it retargets click away from .lot!)
