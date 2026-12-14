@@ -71,7 +71,16 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .rail-m7{stroke:#0284c7;stroke-width:2.6;stroke-dasharray:8 5}.rail-m10{stroke:#ea580c;stroke-width:2.4;stroke-dasharray:9 5}
 .rail-ttlt{stroke:#0f766e;stroke-width:2.8;stroke-dasharray:6 4}.rail-walk{stroke:#059669;stroke-width:2.8;stroke-dasharray:3 4}
 .raill{font:700 8px var(--body);fill:#3b0764;paint-order:stroke;stroke:#fff;stroke-width:2.8px;text-anchor:middle}
-.poi-dot{fill:#fff;stroke:var(--ifc);stroke-width:2.4;pointer-events:none}
+.msta-dot{fill:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.msta-lbl{font:600 7.5px var(--body);fill:#0f172a;paint-order:stroke;stroke:#fff;stroke-width:2.6px;pointer-events:none}
+.L-poi,.poi,.poi-hit,.poi-pin,.poi-dot,.poi-bg,.poi-txt{pointer-events:none}
+.poi-hit{fill:transparent}
+.poi-dot{fill:#fff;stroke:var(--ifc);stroke-width:2.4}
+.poi.poi-gold .poi-dot{stroke:#b45309;fill:#fef3c7}
+.poi.poi-rail .poi-dot{stroke:#7c3aed;fill:#f3e8ff}
+.poi.poi-green .poi-dot{stroke:#047857;fill:#d1fae5}
+.poi-bg{fill:rgba(255,255,255,.93);stroke:#d5dce4;stroke-width:1}
+.poi-txt{font:700 10px var(--body);fill:#14213d}
 .rn{font-size:7.5px;font-weight:500;fill:#4b5563;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}
 .lb{font-size:10.5px;font-weight:700;fill:var(--fg);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
 .lb .l2{font-size:.6em;font-weight:500;fill:#33405c}
