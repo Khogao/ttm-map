@@ -100,7 +100,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .phd{padding:14px 16px;border-bottom:1px solid var(--bd);background:#f8fafc;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .phd h2{margin:0;font-family:var(--disp);font-size:19px;color:var(--navy);line-height:1.2}
 .phd .subcode{font-size:12px;color:var(--mut);margin-top:3px;font-weight:600}
-.pbody{padding:14px 16px 24px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.pbody{padding:14px 16px calc(32px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.pbody>*{flex-shrink:0}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
 .b-won{background:#dcfce7;color:#166534;border:1px solid #86efac}
 .b-build{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
@@ -112,7 +113,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .b-idle{background:#e0f2fe;color:#075985;border:1px solid #7dd3fc}
 .b-civic,.b-other{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
 
-.card-sec{border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.card-sec{border:1px solid var(--bd);border-radius:12px;overflow:hidden;flex-shrink:0}
 .card-sec-hd{padding:8px 12px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between}
 .hd-basic{background:#f1f5f9;color:var(--navy);border-bottom:1px solid var(--bd)}
 .hd-upd{background:linear-gradient(135deg,#0f1b33,#1e3a5f);color:#f3cf7a}
@@ -336,6 +337,7 @@ function selectLot(k, panTo=false) {
       ${updHtml}
     </div>
   `;
+  document.getElementById('p-body').scrollTop = 0;
   document.getElementById('panel').classList.add('open');
 
   if (panTo && d.cx && d.cy) {
