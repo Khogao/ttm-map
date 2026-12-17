@@ -16,14 +16,17 @@
   --disp:'Fraunces',Georgia,serif;--body:'Be Vietnam Pro',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(154,114,40,.24);color:#0f1b33}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--body);-webkit-font-smoothing:antialiased;accent-color:var(--ifc);caret-color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 a{color:var(--ifc)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px 56px}
 .hero{background:linear-gradient(135deg,#0f1b33 0%,#1a2d52 60%,#233a66 100%);color:#fff;padding:max(26px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 28px max(20px,env(safe-area-inset-left));border-bottom:3px solid var(--gold)}
 .hero-in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px 20px;flex-wrap:wrap}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f3cf7a;background:rgba(243,207,122,.13);border:1px solid rgba(243,207,122,.35);padding:4px 11px;border-radius:99px;margin-bottom:10px}
-.hero h1{margin:0;font-family:var(--disp);font-size:clamp(21px,3vw,32px);line-height:1.22;font-weight:700;max-width:840px}
-.hero .sub{margin:8px 0 0;color:rgba(255,255,255,.84);font-size:14px;max-width:780px}
+.hero h1{margin:0;font-family:var(--disp);font-size:clamp(21px,3vw,32px);line-height:1.22;font-weight:700;max-width:840px;text-wrap:balance}
+.hero .sub{margin:8px 0 0;color:rgba(226,232,240,.88);font-size:14px;max-width:72ch}
 .hero-act{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;padding:8px 13px;min-height:38px;border-radius:9px;font:600 12.5px var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .15s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.22)}
@@ -39,9 +42,9 @@ a{color:var(--ifc)}
 .kpi.hi{border-top:3px solid var(--gold)}
 
 .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 18px rgba(20,33,61,.04)}
-.sec h2{margin:0 0 12px;font-family:var(--disp);font-size:21px;color:var(--ink);display:flex;align-items:center;gap:10px}
-.sec h2::before{content:"";width:4px;height:20px;border-radius:3px;background:var(--gold);display:inline-block}
-.sec p{margin:0 0 10px;color:#2c3648;max-width:78ch}
+.sec h2{margin:0 0 12px;font-family:var(--disp);font-size:21px;color:var(--ink);display:flex;align-items:center;gap:10px;text-wrap:balance}
+.sec h2::before{content:"";width:4px;height:20px;border-radius:3px;background:var(--gold);display:inline-block;flex-shrink:0}
+.sec p{margin:0 0 10px;color:#2c3648;max-width:72ch}
 
 /* Interactive Map + Lot Cards Grid */
 .split{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(320px,.92fr);gap:18px;align-items:stretch}
@@ -117,9 +120,9 @@ a{color:var(--ifc)}
 
 /* Lot cards right side */
 .cards{display:grid;gap:10px}
-.lcard{border:1.5px solid var(--line);border-left:4px solid transparent;border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;transition:all .15s}
+.lcard{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
 .lcard:hover{border-color:var(--gold);background:#fff}
-.lcard.active{border-color:var(--gold);border-left-color:var(--gold);background:#fff;box-shadow:0 6px 20px rgba(181,134,42,.16)}
+.lcard.active{border:1.5px solid var(--gold);background:#fffdf8;box-shadow:0 6px 20px rgba(15,27,51,.1)}
 .lcard.muted{opacity:.82;border-style:dashed}
 .lcard-hd{display:flex;justify-content:space-between;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-bottom:5px}
 .lcard-hd h3{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
