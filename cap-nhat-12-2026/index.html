@@ -72,7 +72,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .rail-ttlt{stroke:#0f766e;stroke-width:2.8;stroke-dasharray:6 4}.rail-walk{stroke:#059669;stroke-width:2.8;stroke-dasharray:3 4}
 .raill{font:700 8px var(--body);fill:#3b0764;paint-order:stroke;stroke:#fff;stroke-width:2.8px;text-anchor:middle}
 .msta-dot{fill:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
-.msta-lbl{font:600 7.5px var(--body);fill:#0f172a;paint-order:stroke;stroke:#fff;stroke-width:2.6px;pointer-events:none}
+.msta-lbl{font:600 var(--rn,7.5px) var(--body);fill:#0f172a;paint-order:stroke;stroke:#fff;stroke-width:2.6px;pointer-events:none}
+.far .msta-lbl,.far .rn,.far .lb .l2,.far .lb.sm{display:none}
 .L-poi,.poi,.poi-hit,.poi-pin,.poi-dot,.poi-bg,.poi-txt{pointer-events:none}
 .poi-hit{fill:transparent}
 .poi-dot{fill:#fff;stroke:var(--ifc);stroke-width:2.4}
@@ -81,8 +82,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .poi.poi-green .poi-dot{stroke:#047857;fill:#d1fae5}
 .poi-bg{fill:rgba(255,255,255,.93);stroke:#d5dce4;stroke-width:1}
 .poi-txt{font:700 10px var(--body);fill:#14213d}
-.rn{font-size:7.5px;font-weight:500;fill:#4b5563;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}
-.lb{font-size:10.5px;font-weight:700;fill:var(--fg);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
+.rn{font-size:var(--rn,7.5px);font-weight:500;fill:#4b5563;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}
+.lb{font-size:var(--lb,10.5px);font-weight:700;fill:var(--fg);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:rgba(255,255,255,.96);stroke-width:3.2px;stroke-linejoin:round}
 .lb .l2{font-size:.6em;font-weight:500;fill:#33405c}
 .lot{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .15s,stroke-width .15s;-webkit-tap-highlight-color:transparent}
 .lot:hover{filter:brightness(1.06)}
@@ -93,7 +94,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .zctl button{width:38px;height:38px;border-radius:10px;border:1px solid #cbd5e1;background:rgba(255,255,255,.95);color:var(--navy);font:700 17px var(--body);cursor:pointer;box-shadow:0 4px 12px rgba(15,27,51,.14)}
 .zctl button:hover{background:#fff;border-color:var(--navy)}
 .mfab{display:none;position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;border:1px solid rgba(243,207,122,.6);background:rgba(15,27,51,.94);color:#fff;font:600 12.5px var(--body);padding:9px 13px;border-radius:99px;box-shadow:0 6px 18px rgba(15,27,51,.28);cursor:pointer}
-.htip{display:none;position:absolute;z-index:50;pointer-events:none;max-width:300px;background:rgba(15,27,51,.95);color:#fff;border:1px solid rgba(243,207,122,.45);border-radius:10px;padding:8px 11px;box-shadow:0 10px 26px rgba(15,27,51,.34);font-size:11.5px;line-height:1.45}
+.htip{display:none;position:absolute;z-index:50;pointer-events:none;max-width:305px;background:rgba(15,27,51,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(243,207,122,.48);border-radius:10px;padding:9px 11px;box-shadow:0 12px 28px rgba(15,27,51,.36);font-size:11.5px;line-height:1.45}
 .htip.show{display:block}
 .htip-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;font-weight:700;font-size:12.5px}
 .htip-code{font-size:10.5px;color:#f3cf7a;background:rgba(243,207,122,.16);padding:1px 5px;border-radius:4px;font-weight:600}
@@ -132,8 +133,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
 .kvrow:last-child{border-bottom:0;padding-bottom:0}
 .kvrow span{color:var(--mut);flex-shrink:0}
 .kvrow b{color:var(--ink);text-align:right;font-weight:600}
-.upd-body{padding:12px;background:#fffbeb;font-size:13px;line-height:1.55;color:#1e293b}
-.upd-src{margin-top:8px;padding-top:7px;border-top:1px solid rgba(197,157,69,.35);font-size:11.5px;color:#64748b;font-weight:500}
+.upd-body{padding:12px 13px;background:#fffbeb;border-left:4px solid var(--cat-c,#c59d45);font-size:13px;line-height:1.58;color:#1e293b}
+.upd-src{margin-top:8px;padding-top:7px;border-top:1px solid rgba(197,157,69,.32);font-size:11.5px;color:#64748b;font-weight:500}
+.grab{display:none;width:40px;height:4px;border-radius:99px;background:#cbd5e1;margin:8px auto 0;flex-shrink:0}
 .quick-list{display:flex;flex-direction:column;gap:6px}
 .qitem{padding:8px 10px;border:1px solid var(--bd);border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;background:#fff;transition:.12s}
 .qitem:hover{border-color:var(--navy);background:#f8fafc}
@@ -149,8 +151,11 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
   .sbox input{font-size:16px;padding:7px 11px}
   .tbtn{flex:1;justify-content:center;font-size:11.5px;padding:6px 8px}
   .main{grid-template-columns:1fr}
-  .panel{position:fixed;left:0;right:0;bottom:0;height:60dvh;padding-bottom:env(safe-area-inset-bottom);border-left:0;border-top:2px solid var(--gold);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(15,27,51,.24);transform:translateY(105%);transition:transform .22s ease}
+  .panel{position:fixed;left:0;right:0;bottom:0;height:56dvh;padding-bottom:env(safe-area-inset-bottom);border-left:0;border-top:2px solid var(--gold);border-radius:18px 18px 0 0;box-shadow:0 -12px 32px rgba(15,27,51,.26);transform:translateY(105%);transition:transform .22s ease,height .22s ease}
   .panel.open{transform:translateY(0)}
+  .panel.tall{height:82dvh}
+  .grab{display:block}
+  .phd{padding:10px 14px 12px;cursor:pointer}
   .mclose{display:inline-block}
   .mfab{display:inline-flex;align-items:center;gap:6px}
   .legend{display:none!important}
@@ -211,7 +216,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:var(--body)
     </div>
 
     <aside class="panel" id="panel">
-      <div class="phd">
+      <div class="grab" id="p-grab"></div>
+      <div class="phd" id="p-hd">
         <div>
           <h2 id="p-title">Chọn một lô đất trên bản đồ</h2>
           <div class="subcode" id="p-sub">Bấm trực tiếp vào bất kỳ ô nào trong 234 lô để xem thông tin cơ bản &amp; cập nhật 14/12/2026</div>
@@ -240,7 +246,14 @@ const CAT_COLOR = {
 const svg = document.getElementById('mp');
 const initVB = svg.getAttribute('viewBox').split(/\s+/).map(Number);
 let vb = [...initVB];
-const setVB = () => svg.setAttribute('viewBox', vb.map(n => Math.round(n * 10) / 10).join(' '));
+const setVB = () => {
+  svg.setAttribute('viewBox', vb.map(n => Math.round(n * 10) / 10).join(' '));
+  const far = vb[2] > 1650;
+  svg.classList.toggle('far', far);
+  const s = Math.max(0.75, Math.min(1.5, vb[2] / 1200));
+  svg.style.setProperty('--lb', (10 * s).toFixed(1) + 'px');
+  svg.style.setProperty('--rn', (7.2 * s).toFixed(1) + 'px');
+};
 
 // Store original fills so user can toggle between Planning Colors and 12/2026 Status Colors
 const origFill = new Map();
@@ -317,9 +330,10 @@ function selectLot(k, panTo=false) {
   document.getElementById('p-sub').textContent = d.new ? `Mã quy hoạch PK1: ${d.new}` : 'Ô đất quy hoạch Thủ Thiêm';
 
   const badgeHtml = d.badge ? `<span class="badge b-${d.cat}">${d.badge}</span>` : `<span class="badge b-other">Quy hoạch PK1</span>`;
+  const catCol = CAT_COLOR[d.cat] || '#c59d45';
   const updHtml = d.upd
-    ? `<div class="upd-body">${d.upd}<div class="upd-src">Căn cứ: ${d.src}</div></div>`
-    : `<div class="upd-body" style="background:#f8fafc;color:#475569">Chưa ghi nhận biến động giao dịch / điều chỉnh mới trong năm 2026; giữ nguyên hiện trạng theo QĐ 8248/QĐ-UBND (15/06/2025).<div class="upd-src">Căn cứ: ${d.src}</div></div>`;
+    ? `<div class="upd-body" style="--cat-c:${catCol}">${d.upd}<div class="upd-src">Căn cứ: ${d.src}</div></div>`
+    : `<div class="upd-body" style="background:#f8fafc;color:#475569;--cat-c:#94a3b8">Chưa ghi nhận biến động giao dịch / điều chỉnh mới trong năm 2026; giữ nguyên hiện trạng theo QĐ 8248/QĐ-UBND (15/06/2025).<div class="upd-src">Căn cứ: ${d.src}</div></div>`;
 
   document.getElementById('p-body').innerHTML = `
     <div>${badgeHtml}</div>
@@ -354,8 +368,15 @@ function selectLot(k, panTo=false) {
   }
 }
 
-// Count updated lots
-document.getElementById('cnt-upd').textContent = Object.values(DATA).filter(x => x.has_upd).length;
+// Dynamic counts on all filter pills
+const allVals = Object.values(DATA);
+document.getElementById('cnt-upd').textContent = allVals.filter(x => x.has_upd).length;
+document.querySelectorAll('#fbar .fpill').forEach(btn => {
+  const f = btn.dataset.f;
+  if (f === 'all' || f === 'upd') return;
+  const n = f === 'dv20' ? allVals.filter(x => x.dv20).length : allVals.filter(x => x.cat === f).length;
+  btn.insertAdjacentHTML('beforeend', ` <span style="opacity:.72;font-weight:500">(${n})</span>`);
+});
 
 // Mode toggle
 document.getElementById('btn-mode').onclick = function() {
@@ -395,22 +416,37 @@ svg.addEventListener('pointermove', e => {
 });
 svg.addEventListener('pointerleave', hideTip);
 
+setVB();
 applyColors();
 };
 
-// Filter pills
+// Filter pills (+ auto-frame matching lots)
 document.querySelectorAll('#fbar .fpill').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('#fbar .fpill').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
     curFilter = btn.dataset.f;
     applyFilter();
+    if (curFilter === 'all' || curFilter === 'upd') { vb = [...initVB]; setVB(); return; }
+    const hits = allVals.filter(d => (curFilter === 'dv20' ? d.dv20 : d.cat === curFilter) && d.cx && d.cy);
+    if (hits.length) {
+      const xs = hits.map(h => h.cx), ys = hits.map(h => h.cy);
+      const pad = 260;
+      const w = Math.max(680, (Math.max(...xs) - Math.min(...xs)) + pad * 2);
+      const h = Math.max(480, (Math.max(...ys) - Math.min(...ys)) + pad * 2);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      vb = [cx - w / 2, cy - h / 2, w, h];
+      setVB();
+    }
   };
 });
 
-// Close / open mobile panel
-document.getElementById('mclose').onclick = () => document.getElementById('panel').classList.remove('open');
-document.getElementById('mfab').onclick = () => { renderDefault(); document.getElementById('panel').classList.add('open'); };
+// Close / open / expand mobile panel
+const panelEl = document.getElementById('panel');
+document.getElementById('mclose').onclick = e => { e.stopPropagation(); panelEl.classList.remove('open', 'tall'); };
+document.getElementById('p-hd').onclick = () => { if (window.innerWidth <= 900) panelEl.classList.toggle('tall'); };
+document.getElementById('p-grab').onclick = () => { if (window.innerWidth <= 900) panelEl.classList.toggle('tall'); };
+document.getElementById('mfab').onclick = () => { renderDefault(); panelEl.classList.add('open'); panelEl.classList.remove('tall'); };
 
 // Search box
 const idx = Object.values(DATA).map(d => ({
@@ -487,7 +523,7 @@ window.addEventListener('pointermove', e => {
 window.addEventListener('pointerup', e => {
   ptrs.delete(e.pointerId);
   svg.classList.remove('drag');
-  if (mv < 8 && downLot) selectLot(+downLot.dataset.k, false);
+  if (mv < 8 && downLot) { hideTip(); selectLot(+downLot.dataset.k, false); }
   downLot = null;
 });
 window.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); svg.classList.remove('drag'); downLot = null; });
@@ -525,6 +561,7 @@ svg.addEventListener('pointermove', e => {
 });
 svg.addEventListener('pointerleave', hideTip);
 
+setVB();
 applyColors();
 applyFilter();
 renderDefault();
